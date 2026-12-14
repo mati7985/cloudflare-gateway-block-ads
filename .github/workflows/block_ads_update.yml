@@ -8,6 +8,9 @@ on:
     branches:
       - '**'
 
+permissions:
+  contents: write
+  
 jobs:
   block_ads_update:
     runs-on: ubuntu-latest
@@ -28,3 +31,11 @@ jobs:
         run: |
           chmod +x block_ads.sh
           ./block_ads.sh
+          
+      - name: Keep repository active
+        if: github.event_name == 'schedule'
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@github.com"
+          git config --local user.name "github-actions[bot]"
+          git commit --allow-empty -m "Keep workflow active"
+          git push
